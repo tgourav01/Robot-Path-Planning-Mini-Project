@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Path Planning Lab</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Academic AI Project</p>
+                <h1>Robot Path Planning Lab</h1>
+                <p class="lede">
+                    Place obstacles, move the robot start and goal, then compare how
+                    <code>A*</code>, <code>Best First</code>, <code>BFS</code>, and <code>DFS</code>
+                    search the grid.
+                </p>
+            </div>
+            <div class="hero-badge">
+                <span>Interactive</span>
+                <span>Obstacle Aware</span>
+                <span>Visualizer</span>
+            </div>
+        </header>
+
+        <section class="panel toolbar">
+            <div class="toolbar-grid">
+                <label class="field">
+                    <span>Algorithm</span>
+                    <select id="algorithmSelect">
+                        <option value="astar">A* Search</option>
+                        <option value="greedy">Best First Search</option>
+                        <option value="bfs">Breadth First Search</option>
+                        <option value="dfs">Depth First Search</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span>Animation</span>
+                    <select id="speedSelect">
+                        <option value="10">Fast</option>
+                        <option value="28" selected>Normal</option>
+                        <option value="55">Slow</option>
+                    </select>
+                </label>
+
+                <div class="field mode-field">
+                    <span>Edit Mode</span>
+                    <div class="mode-row">
+                        <button id="modeWall" class="mode-btn active" type="button">Obstacle</button>
+                        <button id="modeErase" class="mode-btn" type="button">Erase</button>
+                        <button id="modeStart" class="mode-btn" type="button">Start</button>
+                        <button id="modeGoal" class="mode-btn" type="button">Goal</button>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button id="runBtn" class="primary-btn" type="button">Run Search</button>
+                    <button id="clearPathBtn" class="secondary-btn" type="button">Clear Path</button>
+                    <button id="randomBtn" class="secondary-btn" type="button">Random Obstacles</button>
+                    <button id="resetBtn" class="secondary-btn" type="button">Reset Grid</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <article class="panel grid-panel">
+                <div class="panel-head">
+                    <div>
+                        <p class="section-kicker">Playground</p>
+                        <h2>Search Grid</h2>
+                    </div>
+                    <p class="helper-text">Click or drag to add obstacles. Change edit mode to move start or goal.</p>
+                </div>
+
+                <div id="grid" class="grid-board" aria-label="Robot path planning grid"></div>
+
+                <div class="legend-row">
+                    <span class="legend-item"><span class="swatch start"></span>Start</span>
+                    <span class="legend-item"><span class="swatch goal"></span>Goal</span>
+                    <span class="legend-item"><span class="swatch wall"></span>Obstacle</span>
+                    <span class="legend-item"><span class="swatch visited"></span>Visited</span>
+                    <span class="legend-item"><span class="swatch path"></span>Final Path</span>
+                </div>
+            </article>
+
+            <aside class="side-stack">
+                <article class="panel status-panel">
+                    <p class="section-kicker">Current State</p>
+                    <h2 id="statusTitle">Ready</h2>
+                    <p id="statusMessage" class="status-message">
+                        Draw some obstacles and press Run Search to visualize robot navigation.
+                    </p>
+
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <span>Visited</span>
+                            <strong id="visitedCount">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Path Length</span>
+                            <strong id="pathLength">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Time</span>
+                            <strong id="timeTaken">0 ms</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Obstacles</span>
+                            <strong id="wallCount">0</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="panel info-panel">
+                    <p class="section-kicker">How To Use</p>
+                    <ul class="info-list">
+                        <li>Use <strong>Obstacle</strong> mode and drag on the grid to place walls.</li>
+                        <li>Switch to <strong>Start</strong> or <strong>Goal</strong> mode to reposition endpoints.</li>
+                        <li>Pick an algorithm and press <strong>Run Search</strong>.</li>
+                        <li>Use <strong>Clear Path</strong> to keep the same obstacles and try another algorithm.</li>
+                    </ul>
+                </article>
+            </aside>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
